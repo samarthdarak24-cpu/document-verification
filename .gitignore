@@ -88,4 +88,5 @@ uploads/
 docs/_benchmark_raw.json
 
 # Mobile development
-android-sdk/ 
+android-sdk/ frontend/dist
+frontend/node_modules
