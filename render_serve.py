@@ -17,6 +17,9 @@ from app.main import app  # noqa: E402
 from fastapi.responses import FileResponse, JSONResponse  # noqa: E402
 from fastapi.staticfiles import StaticFiles  # noqa: E402
 
+# Drop the API-info root route so the React SPA owns "/".
+app.router.routes = [r for r in app.router.routes if getattr(r, "path", None) != "/"]
+
 
 @app.get("/{full_path:path}", include_in_schema=False)
 def spa_fallback(full_path: str):
